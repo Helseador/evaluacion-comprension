@@ -123,15 +123,30 @@ Abra la pestaña **Clave** y elija en la columna B la opción correcta de cada p
 Si cambia las preguntas, actualice los dos archivos: el formulario para mostrarlas y
 el script para validarlas y encabezar las columnas.
 
+## Varias evaluaciones
+
+El script soporta **N evaluaciones**, cada una con su propia hoja y su propia clave:
+
+- `EVALUACIONES` en `apps-script/Codigo.gs` define las preguntas de cada una.
+- `index.html` es la evaluación 1; `evaluacion-2.html` la 2 (y así para las siguientes).
+- Cada evaluación tiene su hoja: "Respuestas — Evaluación 1 — …", "… — Evaluación 2 — …".
+- El panel (`resultados.html`) tiene un selector para verlas todas.
+- Para crear la hoja de una evaluación nueva: abra `…/exec?setup=1&e=2`.
+
+Para agregar la 3: copie `evaluacion-2.html` a `evaluacion-3.html`, cambie las preguntas y
+`window.EVALUACION.evaluacion = "3"`; agregue su bloque en `EVALUACIONES`; y abra
+`…/exec?setup=1&e=3`.
+
 ## Estructura
 
 ```
-index.html              formulario (GitHub Pages sirve este archivo)
+index.html              formulario evaluación 1 (GitHub Pages sirve este archivo)
+evaluacion-2.html       formulario evaluación 2
 resultados.html         panel de resultados (lee del Web App con token)
 styles.css              estilos
 app.js                  validación, progreso y envío
 config.js               ← lo único que se edita para conectar
-apps-script/Codigo.gs   receptor + hoja de cálculo + endpoint ?datos=1
+apps-script/Codigo.gs   receptor + hojas + endpoint ?datos=1
 apps-script/INSTRUCCIONES.md
 ```
 

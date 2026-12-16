@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluación de conocimientos — KETOLance®</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Evaluación de conocimientos — formulario de selección múltiple con identificación por nombre y documento.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="head">
+    <p class="eyebrow">Evaluación 2</p>
+    <h1 id="titulo">Evaluación de conocimientos</h1>
+    <p>Marque <strong>una sola opción</strong> por pregunta. Al finalizar, pulse <strong>Enviar respuestas</strong>.</p>
+    <div class="chips">
+      <span class="chip">5 preguntas</span>
+      <span class="chip">Selección múltiple</span>
+      <span class="chip">≈ 3 minutos</span>
+      <span class="chip">Respuesta única</span>
+    </div>
+  </header>
+
+  <div class="aviso err" id="aviso-config">
+    <b>Falta conectar el formulario.</b><br>
+    Abra el archivo <code>config.js</code> y pegue la dirección del Web App de Google Apps Script
+    (termina en <code>/exec</code>).
+  </div>
+
+  <div id="zona-form">
+
+    <!-- ===== Identificación ===== -->
+    <section class="card">
+      <p class="card-title"><span class="n">i</span> Datos de identificación</p>
+      <p class="hint">Sus datos se usan únicamente para registrar y verificar la respuesta.</p>
+      <div class="grid">
+        <div class="field">
+          <label for="nombre">Nombre completo <span class="req">*</span></label>
+          <input type="text" id="nombre" name="nombre" placeholder="Nombres y apellidos"
+                 autocomplete="name" maxlength="120" required>
+          <p class="msg-err" id="err-nombre">Escriba su nombre completo.</p>
+        </div>
+        <div class="field">
+          <label for="documento">Documento de identidad <span class="req">*</span></label>
+          <input type="text" id="documento" name="documento" placeholder="Ej: 1023456789"
+                 inputmode="numeric" autocomplete="off" maxlength="15" required>
+          <p class="msg-err" id="err-documento">Escriba el número de documento (4 a 15 caracteres, sin puntos ni espacios).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Progreso ===== -->
+    <div class="progreso">
+      <span class="txt" id="contador" aria-live="polite">0 de 5 respondidas</span>
+      <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="barra-p">
+        <i id="barra-i"></i>
+      </div>
+    </div>
+
+    <!-- ===== Preguntas ===== -->
+    <form id="form" novalidate method="post" action="api/enviar">
+
+      <section class="card q">
+        <p class="enunciado"><span class="num">1</span>
+          <span>¿Cuál es la relación cetogénica de KETOLance® y cómo se expresa?</span></p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="p1" value="A. 3:1, grasa frente a proteína." required>
+            <span class="dot"></span><span class="etiqueta">A. 3:1, grasa frente a proteína.</span></label>
+          <label class="opt"><input type="radio" name="p1" value="B. 4:1, grasa frente a carbohidratos disponibles más proteína." required>
+            <span class="dot"></span><span class="etiqueta">B. 4:1, grasa frente a carbohidratos disponibles más proteína.</span></label>
+          <label class="opt"><input type="radio" name="p1" value="C. 2:1, grasa frente a carbohidratos totales." required>
+            <span class="dot"></span><span class="etiqueta">C. 2:1, grasa frente a carbohidratos totales.</span></label>
+          <label class="opt"><input type="radio" name="p1" value="D. 1:1, grasa frente a proteína más carbohidratos." required>
+            <span class="dot"></span><span class="etiqueta">D. 1:1, grasa frente a proteína más carbohidratos.</span></label>
+        </div>
+      </section>
+
+      <section class="card q">
+        <p class="enunciado"><span class="num">2</span>
+          <span>¿En cuáles de las siguientes condiciones está indicado KETOLance® según su ficha técnica?</span></p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="p2" value="A. Diabetes mellitus tipo 2 y obesidad infantil." required>
+            <span class="dot"></span><span class="etiqueta">A. Diabetes mellitus tipo 2 y obesidad infantil.</span></label>
+          <label class="opt"><input type="radio" name="p2" value="B. Epilepsia refractaria, síndrome de West, síndrome de Lennox-Gastaut y deficiencia de GLUT-1." required>
+            <span class="dot"></span><span class="etiqueta">B. Epilepsia refractaria, síndrome de West, síndrome de Lennox-Gastaut y deficiencia de GLUT-1.</span></label>
+          <label class="opt"><input type="radio" name="p2" value="C. Enfermedad celíaca y alergia a la proteína de leche de vaca." required>
+            <span class="dot"></span><span class="etiqueta">C. Enfermedad celíaca y alergia a la proteína de leche de vaca.</span></label>
+          <label class="opt"><input type="radio" name="p2" value="D. Desnutrición aguda y enfermedad renal crónica." required>
+            <span class="dot"></span><span class="etiqueta">D. Desnutrición aguda y enfermedad renal crónica.</span></label>
+        </div>
+      </section>
+
+      <section class="card q">
+        <p class="enunciado"><span class="num">3</span>
+          <span>¿Cuál es el procedimiento de preparación indicado en la ficha técnica para obtener 100 ml de producto reconstituido?</span></p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="p3" value="A. Mezclar 15 g de producto con 85 ml de agua ligeramente tibia." required>
+            <span class="dot"></span><span class="etiqueta">A. Mezclar 15 g de producto con 85 ml de agua ligeramente tibia.</span></label>
+          <label class="opt"><input type="radio" name="p3" value="B. Mezclar 20 g de producto con 100 ml de agua." required>
+            <span class="dot"></span><span class="etiqueta">B. Mezclar 20 g de producto con 100 ml de agua.</span></label>
+          <label class="opt"><input type="radio" name="p3" value="C. Mezclar 10 g de producto con 90 ml de agua fría." required>
+            <span class="dot"></span><span class="etiqueta">C. Mezclar 10 g de producto con 90 ml de agua fría.</span></label>
+          <label class="opt"><input type="radio" name="p3" value="D. Mezclar 30 g de producto con 70 ml de agua." required>
+            <span class="dot"></span><span class="etiqueta">D. Mezclar 30 g de producto con 70 ml de agua.</span></label>
+        </div>
+      </section>
+
+      <section class="card q">
+        <p class="enunciado"><span class="num">4</span>
+          <span>¿Qué componentes de ácidos grasos poliinsaturados se destacan en la composición de KETOLance®?</span></p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="p4" value="A. EPA y ácido linoleico." required>
+            <span class="dot"></span><span class="etiqueta">A. EPA y ácido linoleico.</span></label>
+          <label class="opt"><input type="radio" name="p4" value="B. DHA y ácido araquidónico (AA)." required>
+            <span class="dot"></span><span class="etiqueta">B. DHA y ácido araquidónico (AA).</span></label>
+          <label class="opt"><input type="radio" name="p4" value="C. Ácido oleico y ácido palmítico." required>
+            <span class="dot"></span><span class="etiqueta">C. Ácido oleico y ácido palmítico.</span></label>
+          <label class="opt"><input type="radio" name="p4" value="D. Ácido esteárico y ácido láurico." required>
+            <span class="dot"></span><span class="etiqueta">D. Ácido esteárico y ácido láurico.</span></label>
+        </div>
+      </section>
+
+      <section class="card q">
+        <p class="enunciado"><span class="num">5</span>
+          <span>¿Qué parámetros recomienda monitorizar la ficha técnica durante el tratamiento con KETOLance®?</span></p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="p5" value="A. Glucosa, lípidos plasmáticos, posible formación de cálculos renales y adecuado desarrollo infantil." required>
+            <span class="dot"></span><span class="etiqueta">A. Glucosa, lípidos plasmáticos, posible formación de cálculos renales y adecuado desarrollo infantil.</span></label>
+          <label class="opt"><input type="radio" name="p5" value="B. Únicamente glucosa y hemoglobina glicosilada." required>
+            <span class="dot"></span><span class="etiqueta">B. Únicamente glucosa y hemoglobina glicosilada.</span></label>
+          <label class="opt"><input type="radio" name="p5" value="C. Exclusivamente función hepática y hemograma." required>
+            <span class="dot"></span><span class="etiqueta">C. Exclusivamente función hepática y hemograma.</span></label>
+          <label class="opt"><input type="radio" name="p5" value="D. Únicamente peso corporal y perímetro cefálico." required>
+            <span class="dot"></span><span class="etiqueta">D. Únicamente peso corporal y perímetro cefálico.</span></label>
+        </div>
+      </section>
+
+      <div class="aviso err" id="aviso-error" role="alert"></div>
+    </form>
+
+  </div>
+
+  <!-- ===== Confirmación ===== -->
+  <section class="ok" id="pantalla-ok">
+    <div class="check">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0d7a6f" stroke-width="3"
+           stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+    </div>
+    <h2>¡Respuestas enviadas!</h2>
+    <p>Gracias, <b id="ok-nombre">—</b>. Su evaluación quedó registrada correctamente. Ya puede cerrar esta ventana.</p>
+    <div class="resumen">
+      <div><span>Documento</span><b id="ok-doc">—</b></div>
+      <div><span>Preguntas</span><b>5 de 5</b></div>
+      <div><span>Hora</span><b id="ok-hora">—</b></div>
+    </div>
+  </section>
+
+</div>
+
+<div class="barra-envio" id="barra-envio">
+  <div class="inner">
+    <span class="estado" id="estado">Complete sus datos y las 5 preguntas</span>
+    <button class="enviar" id="btn-enviar" disabled>Enviar respuestas</button>
+  </div>
+</div>
+
+<iframe name="destino-envio" id="destino-envio" title="envío" style="display:none" aria-hidden="true"></iframe>
+
+<footer>Evaluación de conocimientos · Sus respuestas quedan registradas de forma confidencial.</footer>
+
+<script src="config.js"></script>
+<script>window.EVALUACION.evaluacion = "2";</script>
+<script src="app.js"></script>
+</body>
+</html>

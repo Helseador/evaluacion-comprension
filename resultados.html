@@ -91,12 +91,20 @@
 
   <header class="head">
     <p class="eyebrow">Resultados</p>
-    <h1>Evaluación de comprensión</h1>
+    <h1 id="titulo-eval">Evaluación de comprensión</h1>
     <p id="sub">Panel de respuestas · se lee directamente de la hoja de Google</p>
     <div class="chips">
       <span class="chip" id="chip-total">—</span>
       <span class="chip" id="chip-fecha">—</span>
     </div>
+    <p style="margin-top:16px">
+      <label for="sel-eval" style="font-size:12px;opacity:.85;font-weight:600">Evaluación</label><br>
+      <select id="sel-eval"
+        style="margin-top:6px;padding:9px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.35);
+               background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:14px;min-width:260px">
+        <option value="1">Evaluación 1</option>
+      </select>
+    </p>
   </header>
 
   <div id="sin-token" class="token-box oculto">
@@ -154,25 +162,39 @@
 
   var CFG = window.EVALUACION || {};
   var CLAVE_TOKEN = "evaluacion_token";
+  var CLAVES = "evaluacion_claves";          // {"1":"1,1,2,1,1","2":"1,1,0,1,0"}
   var params = new URLSearchParams(location.search);
   var TOKEN = params.get("t") || localStorage.getItem(CLAVE_TOKEN) || "";
+  var EVAL = params.get("e") || "1";
   var DATOS = null;
-
-  /* Clave local: permite calificar sin llenar la pestaña "Clave" de la hoja.
-     Se recibe en el enlace (?clave=texto1,texto2,… o índices 1,1,2,1,1) y se
-     guarda en el navegador. Si la hoja ya trae clave, esa manda. */
-  var CLAVE_LOCAL = [];
-  (function () {
-    var K = "evaluacion_clave";
-    var raw = params.get("clave");
-    if (raw) { try { localStorage.setItem(K, raw); } catch (e) {} }
-    else { try { raw = localStorage.getItem(K); } catch (e) { raw = null; } }
-    if (raw) CLAVE_LOCAL = raw.split(",").map(function (s) { return s.trim(); });
-  })();
 
   var $ = function (id) { return document.getElementById(id); };
 
   if (TOKEN) localStorage.setItem(CLAVE_TOKEN, TOKEN);
+
+  /* Claves por evaluación: se reciben en el enlace (?e=2&clave=1,1,0,1,0) y se
+     guardan en el navegador. Si la hoja de esa evaluación ya trae Clave, manda
+     la de la hoja. */
+  function leerClaves() {
+    try { return JSON.parse(localStorage.getItem(CLAVES) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function claveDe(evalId) {
+    var m = leerClaves();
+    if (params.get("clave") && String(params.get("e") || "1") === String(evalId)) {
+      m[evalId] = params.get("clave");
+      try { localStorage.setItem(CLAVES, JSON.stringify(m)); } catch (e) {}
+    }
+    // compatibilidad con la clave única que se guardaba antes
+    if (!m[evalId] && evalId === "1") {
+      try {
+        var vieja = localStorage.getItem("evaluacion_clave");
+        if (vieja) m[evalId] = vieja;
+      } catch (e) {}
+    }
+    var raw = m[evalId];
+    return raw ? raw.split(",").map(function (s) { return s.trim(); }) : [];
+  }
+  var CLAVE_LOCAL = claveDe(EVAL);
 
   function mostrarError(msg, conReintento) {
     var box = $("error-box");
@@ -215,6 +237,7 @@
 
     var s = document.createElement("script");
     s.src = CFG.webhookUrl + "?datos=1&t=" + encodeURIComponent(TOKEN) +
+            "&e=" + encodeURIComponent(EVAL) +
             "&callback=" + cb + "&_=" + Date.now();
     s.onerror = function () {
       if (listo) return;
@@ -248,6 +271,20 @@
   function pintar(d) {
     ocultarTodo();
     $("panel").classList.remove("oculto");
+
+    // título y selector de evaluación
+    $("titulo-eval").textContent = (d.evaluacion && d.evaluacion.nombre) || "Evaluación";
+    var sel = $("sel-eval");
+    if (d.evaluaciones && d.evaluaciones.length) {
+      sel.innerHTML = "";
+      d.evaluaciones.forEach(function (ev) {
+        var o = document.createElement("option");
+        o.value = ev.id;
+        o.textContent = ev.nombre;
+        if (d.evaluacion && String(ev.id) === String(d.evaluacion.id)) o.selected = true;
+        sel.appendChild(o);
+      });
+    }
 
     var rs = d.respuestas || [];
     var preguntas = d.preguntas || [];
@@ -556,6 +593,18 @@
   /* ---------------- eventos ---------------- */
   $("btn-actualizar").addEventListener("click", cargar);
   $("btn-csv").addEventListener("click", descargarCSV);
+
+  $("sel-eval").addEventListener("change", function () {
+    EVAL = this.value;
+    CLAVE_LOCAL = claveDe(EVAL);
+    try {
+      var u = new URL(location.href);
+      u.searchParams.set("e", EVAL);
+      u.searchParams.delete("clave");
+      history.replaceState(null, "", u.toString());
+    } catch (e) {}
+    cargar();
+  });
 
   $("btn-expandir").addEventListener("click", function () {
     var abrir = this.getAttribute("data-abierto") !== "1";

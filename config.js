@@ -14,9 +14,13 @@ window.EVALUACION = {
   */
   webhookUrl: "https://script.google.com/macros/s/AKfycbxNadzmRwg_rPGfajgolc0jTAPULEXwgrxNSxm31-KTwDYd9iL4sGVVF7ob65B2p-Tm/exec",
 
-  /* 2) Título que aparece en la pestaña y en el encabezado (opcional) */
-  titulo: "Evaluación de comprensión",
+  /* 2) Evaluación por defecto (la que usa index.html).
+        Las páginas evaluacion-2.html, evaluacion-3.html… lo sobrescriben. */
+  evaluacion: "1",
 
-  /* 3) Mensaje corto bajo el título (opcional) */
+  /* 3) Título opcional. Si lo deja vacío, cada página usa el suyo. */
+  titulo: "",
+
+  /* 4) Mensaje corto bajo el título (opcional) */
   subtitulo: ""
 };

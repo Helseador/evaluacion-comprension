@@ -6,7 +6,8 @@
   "use strict";
 
   var CFG = window.EVALUACION || {};
-  var TOTAL = 5;
+  var TOTAL = document.querySelectorAll(".card.q").length || 5;
+  var EVAL = CFG.evaluacion || "1";
 
   var form     = document.getElementById("form");
   var nombre   = document.getElementById("nombre");
@@ -129,6 +130,7 @@
     var datos = {
       nombre: nombre.value.trim(),
       documento: doc.value.trim().replace(/[^0-9A-Za-z]/g, ""),
+      evaluacion: EVAL,
       origen: (location.origin + location.pathname),
       fecha_cliente: new Date().toISOString()
     };
