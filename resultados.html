@@ -63,6 +63,9 @@
   button.ver{border:1px solid #bcd6d1;background:#fff;color:var(--brand-dark);border-radius:7px;
     padding:5px 10px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;white-space:nowrap}
   button.ver:hover{background:var(--brand-soft)}
+  button.borrar{border:1px solid #f0c9c3;background:#fff;color:#c0392b;border-radius:7px;
+    padding:5px 9px;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;margin-left:6px}
+  button.borrar:hover{background:#fdf1ef}
   .fila-det td{padding:0;border-bottom:1px solid var(--line);background:#f8fbfa}
   .detalle{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
   .det-cab{margin:0 0 2px;font-size:12.5px;color:var(--muted)}
@@ -442,6 +445,16 @@
       btn.setAttribute("data-det", detId);
       btn.setAttribute("aria-expanded", "false");
       cBtn.appendChild(btn);
+
+      var btnDel = document.createElement("button");
+      btnDel.type = "button";
+      btnDel.className = "borrar";
+      btnDel.textContent = "×";
+      btnDel.title = "Eliminar esta respuesta";
+      btnDel.setAttribute("data-doc", r.documento || "");
+      btnDel.setAttribute("data-nom", r.nombre || "");
+      cBtn.appendChild(btnDel);
+
       tr.appendChild(cBtn);
 
       tb.appendChild(tr);
@@ -463,6 +476,16 @@
         d.classList.toggle("oculto", estabaAbierto);
         b.textContent = estabaAbierto ? "Ver respuestas" : "Ocultar";
         b.setAttribute("aria-expanded", String(!estabaAbierto));
+      });
+    });
+
+    Array.prototype.forEach.call(tb.querySelectorAll("button.borrar"), function (b) {
+      b.addEventListener("click", function () {
+        var doc = b.getAttribute("data-doc");
+        var nom = b.getAttribute("data-nom");
+        if (!confirm('¿Eliminar la respuesta de "' + nom + '" (documento ' + doc + ')?\n\n' +
+                     'Se borra de la hoja. No se puede deshacer.')) return;
+        borrar(doc);
       });
     });
 
@@ -511,6 +534,17 @@
   }
 
   /* Detalle: qué respondió y cuál era la correcta */
+  /* ---------------- borrar una respuesta ---------------- */
+  function borrar(doc) {
+    if (!TOKEN || !CFG.webhookUrl) return;
+    var url = CFG.webhookUrl + "?limpiar=1&t=" + encodeURIComponent(TOKEN) +
+              "&e=" + encodeURIComponent(EVAL) +
+              "&docs=" + encodeURIComponent(doc) + "&_=" + Date.now();
+    var img = new Image();
+    img.src = url;                    // el endpoint responde HTML; solo nos interesa que se ejecute
+    setTimeout(function () { cargar(); }, 1500);
+  }
+
   function detalle(r, preguntas) {
     var cont = document.createElement("div");
     cont.className = "detalle";
